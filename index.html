@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSCM | Serviço de Saúde da Cidade de Maputo</title>
+    <meta name="description" content="Serviços Municipais de Saúde da Cidade de Maputo. Unidades, consultas, urgência, exames e farmácia.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ============================================================
+           ESTILOS ADICIONAIS PARA O PORTAL
+           ============================================================ */
+
+        /* ---------- TOP BAR ---------- */
+        .top-bar {
+            background: #0b4f6c;
+            color: #fff;
+            padding: 6px 0;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #118ab2;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .top-bar .top-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .top-bar .top-left a {
+            color: #c7dfea;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .top-bar .top-left a:hover {
+            color: #fff;
+        }
+
+        .top-bar .top-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-bar .top-right .emergencia {
+            background: #e74c3c;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #fff;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .top-bar .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .top-bar .social-icons a {
+            color: #c7dfea;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .top-bar .social-icons a:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ---------- BREAKING NEWS ---------- */
+        .breaking-news {
+            background: #fde8e8;
+            border-bottom: 2px solid #e74c3c;
+            padding: 6px 0;
+            overflow: hidden;
+        }
+
+        .breaking-news .container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .breaking-news .label {
+            background: #e74c3c;
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+            animation: pulse 2s infinite;
+        }
+
+        .breaking-news .ticker {
+            overflow: hidden;
+            white-space: nowrap;
+            flex: 1;
+        }
+
+        .breaking-news .ticker-content {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+
+        .breaking-news .ticker-content span {
+            margin-right: 50px;
+            color: #8a2a2a;
+            font-weight: 500;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ---------- PESQUISA ---------- */
+        .search-form {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .search-form input {
+            padding: 6px 14px;
+            border: 1.5px solid #dce8ef;
+            border-radius: 30px 0 0 30px;
+            font-size: 0.8rem;
+            outline: none;
+            width: 140px;
+            transition: 0.3s;
+            background: #fafdff;
+        }
+
+        .search-form input:focus {
+            width: 200px;
+            border-color: #118ab2;
+        }
+
+        .search-form button {
+            padding: 6px 14px;
+            border: 1.5px solid #dce8ef;
+            border-left: none;
+            border-radius: 0 30px 30px 0;
+            background: #118ab2;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-form button:hover {
+            background: #0a5f7a;
+        }
+
+        /* ---------- SERVIÇOS RÁPIDOS ---------- */
+        .quick-services {
+            padding: 30px 0;
+            background: #ffffff;
+            border-bottom: 1px solid #e8f0f5;
+        }
+
+        .quick-services-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .quick-service-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 20px 12px;
+            background: #f6fbfe;
+            border-radius: 16px;
+            border: 1px solid #e8f0f5;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #1f5068;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .quick-service-btn i {
+            font-size: 1.8rem;
+            color: #118ab2;
+        }
+
+        .quick-service-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(17, 138, 178, 0.12);
+            border-color: #118ab2;
+            background: #fff;
+        }
+
+        /* ---------- ESTATÍSTICAS ---------- */
+        .stats-section {
+            background: linear-gradient(135deg, #0b4f6c 0%, #118ab2 100%);
+            color: #fff;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .stat-item p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            color: #fff;
+        }
+
+        .stat-item i {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+
+        /* ---------- CAMPANHAS ---------- */
+        .campanhas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 32px;
+        }
+
+        .campanha-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e8f0f5;
+            transition: 0.3s;
+        }
+
+        .campanha-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .campanha-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #dcebf2;
+        }
+
+        .campanha-content {
+            padding: 20px;
+        }
+
+        .campanha-content .tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            background: #e1f0f7;
+            color: #0b4f6c;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- MENSAGEM DO DIRECTOR ---------- */
+        .director-section {
+            background: #f6fbfe;
+            padding: 60px 0;
+        }
+
+        .director-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .director-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            border: 4px solid #fff;
+        }
+
+        .director-text blockquote {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #1a2f3f;
+            font-style: italic;
+            position: relative;
+            padding-left: 24px;
+            border-left: 4px solid #118ab2;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .faq-item {
+            background: #fff;
+            padding: 20px 24px;
+            border-radius: 16px;
+            border: 1px solid #e8f0f5;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: #118ab2;
+        }
+
+        .faq-item .pergunta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #0b4f6c;
+        }
+
+        .faq-item .pergunta i {
+            color: #118ab2;
+            transition: 0.3s;
+        }
+
+        .faq-item.active .pergunta i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item .resposta {
+            display: none;
+            padding-top: 12px;
+            color: #3d6b7e;
+            font-size: 0.9rem;
+            border-top: 1px solid #e8f0f5;
+            margin-top: 12px;
+        }
+
+        .faq-item.active .resposta {
+            display: block;
+        }
+
+        /* ---------- NEWSLETTER ---------- */
+        .newsletter-section {
+            background: #0b4f6c;
+            padding: 50px 0;
+            color: #fff;
+        }
+
+        .newsletter-section .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .newsletter-section h3 {
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .newsletter-section p {
+            opacity: 0.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+        }
+
+        .newsletter-form input {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 0.95rem;
+            width: 280px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            background: #118ab2;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: #0a5f7a;
+        }
+
+        /* ---------- PARCEIROS ---------- */
+        .parceiros-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 32px;
+            align-items: center;
+        }
+
+        .parceiro-item {
+            opacity: 0.6;
+            transition: 0.3s;
+            text-align: center;
+            color: #3d6b7e;
+        }
+
+        .parceiro-item:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .parceiro-item i {
+            font-size: 2.5rem;
+            color: #118ab2;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- CHAT FLUTUANTE ---------- */
+        .chat-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chat-float a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 50px;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.35);
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .chat-float a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.45);
+        }
+
+        .chat-float a i {
+            font-size: 1.5rem;
+        }
+
+        /* ---------- ACESSIBILIDADE ---------- */
+        .accessibility-float {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 998;
+        }
+
+        .accessibility-float a {
+            display: block;
+            background: #0b4f6c;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        .accessibility-float a:hover {
+            transform: scale(1.1);
+            background: #118ab2;
+        }
+
+        /* ---------- MAPA ---------- */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8f0f5;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            display: block;
+        }
+
+        /* ---------- RESPONSIVIDADE ---------- */
+        @media (max-width: 992px) {
+            .quick-services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .director-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .director-image {
+                max-width: 200px;
+                margin: 0 auto;
+            }
+            .director-text blockquote {
+                border-left: none;
+                padding-left: 0;
+                border-top: 4px solid #118ab2;
+                padding-top: 20px;
+            }
+            .newsletter-section .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .newsletter-form {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+            }
+            .top-bar .top-left {
+                justify-content: center;
+                gap: 12px;
+                font-size: 0.7rem;
+            }
+            .quick-services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+            .search-form input {
+                width: 100px;
+            }
+            .search-form input:focus {
+                width: 140px;
+            }
+            .map-container iframe {
+                height: 280px;
+            }
+            .chat-float a span {
+                display: none;
+            }
+            .chat-float a {
+                padding: 14px;
+                border-radius: 50%;
+            }
+            .accessibility-float {
+                bottom: 110px;
+                right: 20px;
+            }
+            .accessibility-float a {
+                width: 44px;
+                height: 44px;
+                line-height: 44px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .top-bar .top-left {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .newsletter-form input {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP BAR - Emergência, Telefone e Redes Sociais
+    ============================================================ -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <a href="tel:117"><i class="fas fa-ambulance"></i> Emergência: 117</a>
+                <a href="tel:1417"><i class="fas fa-phone-alt"></i> 1417 (Linha Verde)</a>
+                <a href="mailto:sscm@gov.mz"><i class="fas fa-envelope"></i> sscm@gov.mz</a>
+                <span><i class="fas fa-clock"></i> 24h</span>
+            </div>
+            <div class="top-right">
+                <span class="emergencia"><i class="fas fa-circle"></i> Atendimento 24h</span>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BREAKING NEWS - Barra de Avisos
+    ============================================================ -->
+    <div class="breaking-news">
+        <div class="container">
+            <span class="label"><i class="fas fa-bullhorn"></i> AVISOS</span>
+            <div class="ticker">
+                <div class="ticker-content">
+                    <span>📢 Campanha de Vacinação contra a Poliomielite inicia segunda-feira.</span>
+                    <span>📢 Concurso Público para Técnicos de Saúde - Inscrições abertas.</span>
+                    <span>📢 Horário especial no feriado - Consulte as unidades.</span>
+                    <span>📢 Novas unidades em funcionamento nos distritos de KaMubukwana e KaTembe.</span>
+                    <span>📢 Campanha de Doação de Sangue - Participe!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER COM MENU
+    ============================================================ -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/images/logo.png" alt="SSCM - Logotipo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Serviço de Saúde da Cidade de Maputo</h1>
+                        <span>O nosso maior valor é a vida</span>
+                    </div>
+                </a>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Início</a></li>
+                    <li class="has-dropdown">
+                        <a href="sobre/historial.html">Sobre Nós</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="sobre/historial.html"><i class="fas fa-history"></i> Historial</a></li>
+                            <li><a href="sobre/missao-visao-valores.html"><i class="fas fa-bullseye"></i> Missão, Visão e Valores</a></li>
+                            <li><a href="sobre/contactos.html"><i class="fas fa-address-card"></i> Contactos</a></li>
+                            <li><a href="sobre/conselho-administracao.html"><i class="fas fa-users-cog"></i> Conselho de Administração</a></li>
+                            <li><a href="sobre/organograma.html"><i class="fas fa-sitemap"></i> Organograma</a></li>
+                            <li><a href="sobre/memorial.html"><i class="fas fa-trophy"></i> Memorial</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="unidades.html">Unidades</a></li>
+                    <li><a href="mural.html">Mural</a></li>
+                   
+                    <li>
+                        <form class="search-form" action="#" method="get">
+                            <input type="text" placeholder="Pesquisar..." aria-label="Pesquisar">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    HERO SLIDER (CARROSSEL)
+    ============================================================ -->
+    <section class="hero-carousel">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background-image: url('assets/images/WhatsApp%20Image%202026-07-01%20at%2016.43.59.jpeg');">
+                    <div class="slide-overlay">
+                        <h2>Excelência em Cuidados de Saúde</h2>
+                        <p>Rede integrada com tecnologia, humanização e profissionais dedicados.</p>
+                        <a href="servicos.html" class="btn btn-white">Conheça os serviços <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('assets/images/WhatsApp%20Image%202026-07-01%20at%2016.44.00.jpeg');">
+                    <div class="slide-overlay">
+                        <h2>Unidades em todos os distritos</h2>
+                        <p>KaMpfumu, KaMaxaquene, KaMubukwana, Nlhambiu e KaTembe ao seu serviço.</p>
+                        <a href="unidades.html" class="btn btn-white">Ver unidades <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('assets/images/WhatsApp%20Image%202026-07-01%20at%2016.50.12%20(1).jpeg');">
+                    <div class="slide-overlay">
+                        <h2>Cuidado materno-infantil</h2>
+                        <p>Programa Mãe Maputo: redução da mortalidade infantil e apoio à gestante.</p>
+                        <a href="servicos.html" class="btn btn-white">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('assets/images/WhatsApp%20Image%202026-07-01%20at%2016.50.13.jpeg');">
+                    <div class="slide-overlay">
+                        <h2>Farmácia comunitária</h2>
+                        <p>Medicamentos acessíveis e distribuição gratuita de essenciais.</p>
+                        <a href="servicos.html" class="btn btn-white">Ver serviços <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SERVIÇOS RÁPIDOS (6 BOTÕES)
+    ============================================================ -->
+    <section class="quick-services">
+        <div class="container">
+            <div class="quick-services-grid">
+                <a href="agendamento.html" class="quick-service-btn">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Marcar Consulta</span>
+                </a>
+                <a href="unidades.html" class="quick-service-btn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Encontrar Unidade</span>
+                </a>
+                <a href="servicos.html" class="quick-service-btn">
+                    <i class="fas fa-capsules"></i>
+                    <span>Farmácia</span>
+                </a>
+                <a href="servicos.html" class="quick-service-btn">
+                    <i class="fas fa-microscope"></i>
+                    <span>Marcar Exame</span>
+                </a>
+                <a href="contactos.html" class="quick-service-btn">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Contactos</span>
+                </a>
+                <a href="#" class="quick-service-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>Reclamações</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ESTATÍSTICAS INSTITUCIONAIS
+    ============================================================ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-hospital"></i>
+                    <h3 class="counter" data-target="48">0</h3>
+                    <p>Unidades de Saúde</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-user-md"></i>
+                    <h3 class="counter" data-target="980">0</h3>
+                    <p>Profissionais de Saúde</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <h3 class="counter" data-target="24">0</h3>
+                    <p>Horas de Emergência</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    <h3 class="counter" data-target="450">0</h3>
+                    <p>Mil Atendimentos/ano</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    NOSSOS SERVIÇOS
+    ============================================================ -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">O que oferecemos</span>
+                <h2 class="section-title centered">Nossos Serviços</h2>
+                <p class="subtitle">Atendimento completo para toda a família, com qualidade e humanização.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-user-md"></i></span>
+                    <h3>Consultas externas</h3>
+                    <p>Pediatria, cardiologia, ginecologia, oftalmologia e mais especialidades.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-ambulance"></i></span>
+                    <h3>Urgência 24h</h3>
+                    <p>Atendimento imediato com médicos especializados em emergências.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-microscope"></i></span>
+                    <h3>Exames e análises</h3>
+                    <p>Laboratório, Raio-X, ecografia, endoscopia e rastreios.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-capsules"></i></span>
+                    <h3>Farmácia</h3>
+                    <p>Dispensa de medicamentos genéricos e programa Farmácia Popular.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-brain"></i></span>
+                    <h3>Saúde Mental</h3>
+                    <p>Apoio psicológico e psiquiátrico com linha gratuita disponível.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon"><i class="fas fa-baby"></i></span>
+                    <h3>Materno-Infantil</h3>
+                    <p>Pré-natal, parto humanizado, puericultura e vacinação.</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="servicos.html" class="btn">Ver todos os serviços <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CAMPANHAS DE SAÚDE
+    ============================================================ -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Campanhas</span>
+                <h2 class="section-title centered">Campanhas de Saúde</h2>
+                <p class="subtitle">Iniciativas para promover a saúde e prevenir doenças na comunidade.</p>
+            </div>
+            <div class="campanhas-grid">
+                <div class="campanha-card">
+                    <img src="assets/images/WhatsApp Image 2026-07-01 at 16.50.14.jpeg" alt="Vacinação" class="campanha-img">
+                    <div class="campanha-content">
+                        <span class="tag">Vacinação</span>
+                        <h3>Vacinação contra Poliomielite</h3>
+                        <p>Campanha de vacinação em todos os distritos de Maputo.</p>
+                    </div>
+                </div>
+                <div class="campanha-card">
+                    <img src="assets/images/WhatsApp Image 2026-07-01 at 16.50.15 (1).jpeg" alt="Rastreio" class="campanha-img">
+                    <div class="campanha-content">
+                        <span class="tag">Rastreio</span>
+                        <h3>Rastreio de Hipertensão</h3>
+                        <p>Rastreio gratuito de hipertensão e diabetes nos centros de saúde.</p>
+                    </div>
+                </div>
+                <div class="campanha-card">
+                    <img src="assets/images/WhatsApp Image 2026-07-01 at 16.50.15 (2).jpeg" alt="Doação" class="campanha-img">
+                    <div class="campanha-content">
+                        <span class="tag">Doação</span>
+                        <h3>Campanha de Doação de Sangue</h3>
+                        <p>Participe da campanha de doação de sangue voluntária.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    NOTÍCIAS / MURAL
+    ============================================================ -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Notícias</span>
+                <h2 class="section-title centered">Notícias em Destaque</h2>
+                <p class="subtitle">Fique por dentro das últimas novidades da Saúde em Maputo.</p>
+            </div>
+            <div class="mural-grid" id="muralContainer">
+                <!-- Carregado via JS -->
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <button id="btnCarregarMais" class="btn btn-outline">
+                    <i class="fas fa-images"></i> Carregar mais notícias
+                </button>
+                <a href="mural.html" style="margin-left: 16px; font-weight: 600; color: #118ab2;">Ver mural completo →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    UNIDADES DE SAÚDE
+    ============================================================ -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Onde estamos</span>
+                <h2 class="section-title centered">Unidades por Distrito</h2>
+                <p class="subtitle">Cobertura total nos distritos de Maputo.</p>
+            </div>
+            <div class="districts-grid">
+                <div class="district-card">
+                    <h4>KaMpfumu</h4>
+                    <ul>
+                        <li><i class="fas fa-hospital"></i> Hospital Central</li>
+                        <li><i class="fas fa-clinic-medical"></i> CS Alto Maé</li>
+                        <li><i class="fas fa-heartbeat"></i> Policlínica Sommershield</li>
+                    </ul>
+                </div>
+                <div class="district-card">
+                    <h4>KaMaxaquene</h4>
+                    <ul>
+                        <li><i class="fas fa-hospital"></i> Hospital Mavalane</li>
+                        <li><i class="fas fa-clinic-medical"></i> CS Laulane</li>
+                        <li><i class="fas fa-notes-medical"></i> US Urbanização</li>
+                    </ul>
+                </div>
+                <div class="district-card">
+                    <h4>KaMubukwana</h4>
+                    <ul>
+                        <li><i class="fas fa-hospital"></i> Hospital José Macamo</li>
+                        <li><i class="fas fa-clinic-medical"></i> CS Bagamoyo</li>
+                        <li><i class="fas fa-child"></i> CS Zimpeto</li>
+                    </ul>
+                </div>
+                <div class="district-card">
+                    <h4>Nlhambiu</h4>
+                    <ul>
+                        <li><i class="fas fa-clinic-medical"></i> CS Nlhambiu</li>
+                        <li><i class="fas fa-flask"></i> Laboratório Distrital</li>
+                        <li><i class="fas fa-baby-carriage"></i> Maternidade 25 Setembro</li>
+                    </ul>
+                </div>
+                <div class="district-card">
+                    <h4>KaTembe</h4>
+                    <ul>
+                        <li><i class="fas fa-clinic-medical"></i> CS KaTembe Sede</li>
+                        <li><i class="fas fa-water"></i> US Inguias</li>
+                        <li><i class="fas fa-truck-medical"></i> Unidade Móvel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="unidades.html" class="btn btn-outline">Ver todas as unidades <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MENSAGEM DO DIRECTOR
+    ============================================================ -->
+    <section class="director-section">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Mensagem</span>
+                <h2 class="section-title centered">Mensagem da Directora</h2>
+            </div>
+            <div class="director-content">
+                <img src="assets/images/equipa/sr.jpeg" alt="Dr. Carlos Mondlane" class="director-image">
+                <div class="director-text">
+                    <blockquote>
+                        "A saúde é o bem mais precioso de cada cidadão. Nos Serviços de Saúde da Cidade de Maputo, trabalhamos diariamente para garantir que todos tenham acesso a cuidados de qualidade, com humanização e respeito. A nossa missão é transformar vidas e construir uma Maputo mais saudável para todos."
+                    </blockquote>
+                    <p class="assinatura" style="margin-top: 16px; font-weight: 700; color: #0b4f6c;">
+                        <strong>Dra. Paloma Maripiha</strong><br>
+                        <span style="color: #3d6b7e; font-size: 0.9rem; font-weight: 400;">Directora do Serviço de Saúde da Cidade de Maputo</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FAQ - PERGUNTAS FREQUENTES
+    ============================================================ -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Dúvidas</span>
+                <h2 class="section-title centered">Perguntas Frequentes</h2>
+                <p class="subtitle">Esclareça as suas dúvidas sobre os serviços da SSCM.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item active">
+                    <div class="pergunta">
+                        <span>Como agendar uma consulta?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="resposta">Pode agendar através do WhatsApp 84 123 4567, ligando para o 1417 ou preenchendo o formulário na página de Agendamento.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="pergunta">
+                        <span>Quais são os horários de atendimento?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="resposta">As unidades funcionam de Segunda a Sexta das 7h às 18h. As urgências estão disponíveis 24 horas por dia, todos os dias.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="pergunta">
+                        <span>Os serviços são gratuitos?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="resposta">Os serviços de saúde pública são gratuitos para todos os cidadãos. Consultas, exames e medicamentos essenciais são fornecidos sem custo.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="pergunta">
+                        <span>Como obter apoio psicológico?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="resposta">Dispomos de uma linha de apoio psicológica gratuita: 800 111 222, de Segunda a Sexta, das 8h às 18h.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="pergunta">
+                        <span>Onde estão localizadas as unidades?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="resposta">Temos unidades em todos os distritos de Maputo: KaMpfumu, KaMaxaquene, KaMubukwana, Nlhambiu e KaTembe.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="pergunta">
+                        <span>Como faço para reportar uma emergência?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="resposta">Ligue para o número de emergência 117 (Ambulância) ou dirija-se à unidade de saúde mais próxima.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    PARCEIROS
+    ============================================================ -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Parcerias</span>
+                <h2 class="section-title centered">Nossos Parceiros</h2>
+                <p class="subtitle">Instituições que colaboram connosco para fortalecer a saúde em Maputo.</p>
+            </div>
+            <div class="parceiros-grid">
+                <div class="parceiro-item">
+                    <i class="fas fa-university"></i>
+                    <span>Ministério da Saúde</span>
+                </div>
+                <div class="parceiro-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Cruz Vermelha</span>
+                </div>
+                <div class="parceiro-item">
+                    <i class="fas fa-hospital"></i>
+                    <span>Hospital Central</span>
+                </div>
+                <div class="parceiro-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>UEM - Saúde</span>
+                </div>
+                <div class="parceiro-item">
+                    <i class="fas fa-globe-africa"></i>
+                    <span>OMS Moçambique</span>
+                </div>
+                <div class="parceiro-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>UNICEF</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    NEWSLETTER
+    ============================================================ -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div>
+                <h3><i class="fas fa-envelope"></i> Receba nossas notícias</h3>
+                <p>Subscreva a nossa newsletter e fique informado sobre campanhas, eventos e novidades.</p>
+            </div>
+            <form class="newsletter-form" action="#" method="post">
+                <input type="email" placeholder="Seu melhor email" required>
+                <button type="submit">Subscrever <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    LOCALIZAÇÃO (MAPA)
+    ============================================================ -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Localização</span>
+                <h2 class="section-title centered">Onde Estamos</h2>
+                <p class="subtitle">Visite a nossa sede central na Av. Maquiguana.</p>
+            </div>
+            <div class="map-container" style="margin-top: 32px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2292.683305669279!2d32.5766559!3d-25.969248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee5355f0b2bd77f%3A0x2b3b5e8c3c7e6f0!2sMaputo%2C%20Mozambique!5e0!3m2!1sen!2s!4v1719820000000!5m2!1sen!2s" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER COMPLETO
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="SSCM" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            Serviço da Saúde da Cidade de Maputo
+                            <small>O nosso maior valor é a vida</small>
+                        </div>
+                    </div>
+                    <p style="color: #b0d0dd; max-width: 300px;">Rede municipal de saúde comprometida com a excelência, humanização e acesso universal aos cuidados de saúde.</p>
+                    <div style="margin-top: 16px; display: flex; gap: 12px;">
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Links rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre/historial.html">Sobre Nós</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="unidades.html">Unidades</a></li>
+                        <li><a href="mural.html">Mural</a></li>
+                        <li><a href="agendamento.html">Agendamento</a></li>
+                        <li><a href="contactos.html">Contactos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contactos</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="width:20px;"></i> 1417 (Linha Verde)</li>
+                        <li><i class="fas fa-whatsapp" style="width:20px;"></i> 84 123 4567</li>
+                        <li><i class="fas fa-envelope" style="width:20px;"></i> sscm@gov.mz</li>
+                        <li><i class="fas fa-map-marker-alt" style="width:20px;"></i> Av. Maquiguana 1235</li>
+                    </ul>
+                    <div style="margin-top: 12px;">
+                        <span style="background: #e74c3c; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; display: inline-block;">
+                            <i class="fas fa-ambulance"></i> Emergência: 117
+                        </span>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <span style="font-size: 0.7rem; color: #8bb5c7;">
+                            <i class="fas fa-clock"></i> Portal atualizado: 01/07/2026 16:32
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SSCM - Serviços de Saúde da Cidade de Maputo. Todos os direitos reservados.</p>
+                <p style="margin-top: 4px; font-size: 0.8rem;">Emergência: 117 (Ambulância) | Polícia: 119 | Bombeiros: 198</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    CHAT FLUTUANTE (WhatsApp)
+    ============================================================ -->
+    <div class="chat-float">
+        <a href="https://wa.me/258841234567" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>Fale connosco</span>
+        </a>
+    </div>
+
+    <!-- ============================================================
+    ACESSIBILIDADE FLUTUANTE
+    ============================================================ -->
+    <div class="accessibility-float">
+        <a href="#" title="Aumentar fonte" onclick="document.body.style.fontSize='110%'; return false;">A+</a>
+        <a href="#" title="Diminuir fonte" onclick="document.body.style.fontSize='90%'; return false;">A-</a>
+        <a href="#" title="Contraste" onclick="document.body.style.filter='invert(1)'; return false;"><i class="fas fa-adjust"></i></a>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // ============================================================
+        // FAQ - TOGGLE
+        // ============================================================
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+
+        // ============================================================
+        // CONTADORES ANIMADOS
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            
+            const animateCounter = (counter) => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = Math.max(1, Math.floor(target / 60));
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target + (target >= 1000 ? '+' : '');
+                        return;
+                    }
+                    counter.textContent = current;
+                    requestAnimationFrame(updateCounter);
+                };
+
+                updateCounter();
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => observer.observe(counter));
+        });
+    </script>
+</body>
+</html>

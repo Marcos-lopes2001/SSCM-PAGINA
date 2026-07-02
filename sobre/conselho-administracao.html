@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conselho de Administração | SSCM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Estilos específicos para a página do Conselho */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e8f0f5;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.10);
+            border-color: #b5d8e8;
+        }
+
+        .team-card .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 16px;
+            border: 4px solid #e1f0f7;
+            box-shadow: 0 4px 16px rgba(17, 138, 178, 0.15);
+            display: block;
+            background: #e1f0f7;
+        }
+
+        .team-card .no-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #fff;
+            background: #118ab2;
+            border: 4px solid #e1f0f7;
+            box-shadow: 0 4px 16px rgba(17, 138, 178, 0.15);
+        }
+
+        .team-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0b4f6c;
+            margin-bottom: 4px;
+        }
+
+        .team-card .cargo {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #118ab2;
+            margin-bottom: 8px;
+        }
+
+        .team-card .especialidade {
+            font-size: 0.85rem;
+            color: #3d6b7e;
+            margin-bottom: 12px;
+        }
+
+        .team-card .badge-cargo {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 14px;
+            border-radius: 30px;
+            background: #e1f0f7;
+            color: #0b4f6c;
+        }
+
+        .team-card .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .team-card .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f6fbfe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #118ab2;
+            transition: all 0.2s;
+            border: 1px solid #e8f0f5;
+            text-decoration: none;
+        }
+
+        .team-card .social-links a:hover {
+            background: #118ab2;
+            color: #fff;
+            border-color: #118ab2;
+        }
+
+        /* Cores de destaque para cada cargo */
+        .team-card.presidente { border-top: 4px solid #0b4f6c; }
+        .team-card.vice { border-top: 4px solid #2ecc71; }
+        .team-card.clinicos { border-top: 4px solid #f1c40f; }
+        .team-card.financas { border-top: 4px solid #e74c3c; }
+        .team-card.rh { border-top: 4px solid #9b59b6; }
+        .team-card.planeamento { border-top: 4px solid #1abc9c; }
+
+        .team-card.presidente .no-image { background: #0b4f6c; }
+        .team-card.vice .no-image { background: #2ecc71; }
+        .team-card.clinicos .no-image { background: #f1c40f; color: #0b4f6c; }
+        .team-card.financas .no-image { background: #e74c3c; }
+        .team-card.rh .no-image { background: #9b59b6; }
+        .team-card.planeamento .no-image { background: #1abc9c; }
+
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-card .avatar,
+            .team-card .no-image {
+                width: 100px;
+                height: 100px;
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP BAR - Emergência, Telefone e Redes Sociais
+    ============================================================ -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <a href="tel:117"><i class="fas fa-ambulance"></i> Emergência: 117</a>
+                <a href="tel:1417"><i class="fas fa-phone-alt"></i> 1417 (Linha Verde)</a>
+                <a href="mailto:sscm@gov.mz"><i class="fas fa-envelope"></i> sscm@gov.mz</a>
+                <span><i class="fas fa-clock"></i> 24h</span>
+            </div>
+            <div class="top-right">
+                <span class="emergencia"><i class="fas fa-circle"></i> Atendimento 24h</span>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BREAKING NEWS - Barra de Avisos
+    ============================================================ -->
+    <div class="breaking-news">
+        <div class="container">
+            <span class="label"><i class="fas fa-bullhorn"></i> AVISOS</span>
+            <div class="ticker">
+                <div class="ticker-content">
+                    <span>📢 Campanha de Vacinação contra a Poliomielite inicia segunda-feira.</span>
+                    <span>📢 Concurso Público para Técnicos de Saúde - Inscrições abertas.</span>
+                    <span>📢 Horário especial no feriado - Consulte as unidades.</span>
+                    <span>📢 Novas unidades em funcionamento nos distritos de KaMubukwana e KaTembe.</span>
+                    <span>📢 Campanha de Doação de Sangue - Participe!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER COM MENU
+    ============================================================ -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo-link">
+                    <img src="../assets/images/logo.png" alt="SSCM - Logotipo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Serviço de Saúde da Cidade de Maputo</h1>
+                        <span>O nosso maior valor é a vida</span>
+                    </div>
+                </a>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="../index.html">Início</a></li>
+                    <li class="has-dropdown">
+                        <a href="historial.html">Sobre Nós</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="historial.html"><i class="fas fa-history"></i> Historial</a></li>
+                            <li><a href="missao-visao-valores.html"><i class="fas fa-bullseye"></i> Missão, Visão e Valores</a></li>
+                            <li><a href="contactos.html"><i class="fas fa-address-card"></i> Contactos</a></li>
+                            <li><a href="conselho-administracao.html" class="active"><i class="fas fa-users-cog"></i> Conselho de Administração</a></li>
+                            <li><a href="organograma.html"><i class="fas fa-sitemap"></i> Organograma</a></li>
+                            <li><a href="memorial.html"><i class="fas fa-trophy"></i> Memorial</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../servicos.html">Serviços</a></li>
+                    <li><a href="../unidades.html">Unidades</a></li>
+                    <li><a href="../mural.html">Mural</a></li>
+                    
+                    <li>
+                        <form class="search-form" action="#" method="get">
+                            <input type="text" placeholder="Pesquisar..." aria-label="Pesquisar">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    CONTEÚDO PRINCIPAL - CONSELHO DE ADMINISTRAÇÃO
+    ============================================================ -->
+    <main>
+        <section class="section section-white">
+            <div class="container">
+                <!-- TÍTULO DA SEÇÃO -->
+                <div style="text-align: center;">
+                    <span class="section-tag"><i class="fas fa-users-cog"></i> Liderança</span>
+                    <h2 class="section-title centered">Conselho de Administração</h2>
+                    <p style="font-size: 1.1rem; color: #3d6b7e; max-width: 700px; margin: 0 auto;">
+                        Conheça a equipa de liderança dos Serviços de Saúde da Cidade de Maputo.
+                    </p>
+                </div>
+
+                <!-- GRID DA EQUIPA -->
+                <div class="team-grid">
+                    <!-- 1. Directora -->
+                    <div class="team-card presidente">
+                        <img src="../assets/images/equipa/sr.jpeg" alt="Dra. Paloma Maripiha" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="no-image" style="display:none;">PM</div>
+                        <h3>Dra. Paloma Maripiha</h3>
+                        <div class="cargo">Directora do Serviço de Saúde da Cidade de Maputo</div>
+                        <div class="especialidade">Médica, Especialista em Saúde Pública</div>
+                        <span class="badge-cargo">Directora</span>
+                        <div class="social-links">
+                            <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 2. Médica Chefe -->
+                    <div class="team-card vice">
+                        <img src="../assets/images/equipa/dra-maria-tembe.jpg" alt="Dra. Maria José Tembe" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="no-image" style="display:none;">MT</div>
+                        <h3>Dra. Maria José Tembe</h3>
+                        <div class="cargo">Médica Chefe da Cidade de Maputo</div>
+                        <div class="especialidade">Enfermeira, Mestre em Gestão de Saúde</div>
+                        <span class="badge-cargo">Médica Chefe</span>
+                        <div class="social-links">
+                            <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 3. Chefe de Administração e Finanças -->
+                    <div class="team-card clinicos">
+                        <img src="../assets/images/equipa/dra-isabel-nhampossa.jpg" alt="Dra. Matilde Banze" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="no-image" style="display:none;">MB</div>
+                        <h3>Dra. Matilde Banze</h3>
+                        <div class="cargo">Chefe do Departamento de Administração e Finanças</div>
+                        <div class="especialidade">Médica Internista</div>
+                        <span class="badge-cargo">Administração</span>
+                        <div class="social-links">
+                            <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 4. Chefe de Recursos Humanos -->
+                    <div class="team-card financas">
+                        <img src="../assets/images/equipa/dra-ana-machava.jpg" alt="Dra. Palmira" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="no-image" style="display:none;">PA</div>
+                        <h3>Dra. Palmira</h3>
+                        <div class="cargo">Chefe do Departamento de Recursos Humanos</div>
+                        <div class="especialidade">Economista, Especialista em Finanças Públicas</div>
+                        <span class="badge-cargo">Recursos Humanos</span>
+                        <div class="social-links">
+                            <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 5. Chefe de Estudos e Planificação -->
+                    <div class="team-card rh">
+                        <img src="../assets/images/equipa/dr-joao-macuacua.jpg" alt="Dr. Zacarias José João" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="no-image" style="display:none;">ZJ</div>
+                        <h3>Dr. Zacarias José João</h3>
+                        <div class="cargo">Chefe do Departamento de Estudos, Planificação e Comunicação</div>
+                        <div class="especialidade">Psicólogo Organizacional</div>
+                        <span class="badge-cargo">Planificação</span>
+                        <div class="social-links">
+                            <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 6. Chefe de Saúde Pública -->
+                    <div class="team-card planeamento">
+                        <img src="../assets/images/equipa/dr-armando-guebuza.jpg" alt="Dr. Armando Guebuza" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="no-image" style="display:none;">AG</div>
+                        <h3>Dr. Armando Guebuza</h3>
+                        <div class="cargo">Chefe do Departamento de Saúde Pública</div>
+                        <div class="especialidade">Especialista em Saúde Pública</div>
+                        <span class="badge-cargo">Saúde Pública</span>
+                        <div class="social-links">
+                            <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensagem institucional -->
+                <div style="margin-top: 48px; background: #f6fbfe; padding: 32px 40px; border-radius: 20px; border: 1px solid #e8f0f5; text-align: center;">
+                    <i class="fas fa-quote-left" style="color: #118ab2; font-size: 2rem; opacity: 0.4;"></i>
+                    <p style="font-size: 1.1rem; color: #1a2f3f; max-width: 700px; margin: 12px auto 0; line-height: 1.8;">
+                        <strong>O Conselho de Administração dos SSCM</strong> está comprometido com a excelência, transparência e humanização dos serviços de saúde, trabalhando incansavelmente para garantir o bem-estar da população de Maputo.
+                    </p>
+                    <p style="color: #3d6b7e; margin-top: 12px; font-weight: 500;">— Equipa de Liderança SSCM</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Coluna 1: Logo e descrição -->
+                <div>
+                    <div class="footer-logo">
+                        <img src="../assets/images/logo.png" alt="SSCM" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            Serviço da Saúde da Cidade de Maputo
+                            <small>O nosso maior valor é a vida</small>
+                        </div>
+                    </div>
+                    <p style="color: #b0d0dd; max-width: 300px;">Rede municipal de saúde comprometida com a excelência, humanização e acesso universal.</p>
+                    <div style="margin-top: 16px; display: flex; gap: 12px;">
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Links rápidos -->
+                <div>
+                    <h4>Links rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Início</a></li>
+                        <li><a href="historial.html">Sobre Nós</a></li>
+                        <li><a href="../servicos.html">Serviços</a></li>
+                        <li><a href="../unidades.html">Unidades</a></li>
+                        <li><a href="../mural.html">Mural</a></li>
+                        <li><a href="../agendamento.html">Agendamento</a></li>
+                        <li><a href="../contactos.html">Contactos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contactos -->
+                <div>
+                    <h4>Contactos</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="width:20px;"></i> 1417 (Linha Verde)</li>
+                        <li><i class="fas fa-whatsapp" style="width:20px;"></i> 84 123 4567</li>
+                        <li><i class="fas fa-envelope" style="width:20px;"></i> sscm@gov.mz</li>
+                        <li><i class="fas fa-map-marker-alt" style="width:20px;"></i> Av. Eduardo Mondlane, 1235</li>
+                    </ul>
+                    <div style="margin-top: 12px;">
+                        <span style="background: #e74c3c; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; display: inline-block;">
+                            <i class="fas fa-ambulance"></i> Emergência: 117
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 SSCM - Serviços de Saúde da Cidade de Maputo. Todos os direitos reservados.</p>
+                <p style="margin-top: 4px; font-size: 0.8rem;">Emergência: 117 (Ambulância) | Polícia: 119 | Bombeiros: 198</p>
+                <p style="margin-top: 4px; font-size: 0.7rem; color: #6a9aaa;">
+                    <i class="fas fa-clock"></i> Portal atualizado: 01/07/2026 16:32
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    CHAT FLUTUANTE (WhatsApp)
+    ============================================================ -->
+    <div class="chat-float">
+        <a href="https://wa.me/258841234567" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>Fale connosco</span>
+        </a>
+    </div>
+
+    <!-- ============================================================
+    ACESSIBILIDADE FLUTUANTE
+    ============================================================ -->
+    <div class="accessibility-float">
+        <a href="#" title="Aumentar fonte" onclick="document.body.style.fontSize='110%'; return false;">A+</a>
+        <a href="#" title="Diminuir fonte" onclick="document.body.style.fontSize='90%'; return false;">A-</a>
+        <a href="#" title="Contraste" onclick="document.body.style.filter='invert(1)'; return false;"><i class="fas fa-adjust"></i></a>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organograma | SSCM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Estilos específicos para o Organograma */
+        .org-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #fafdff;
+            border-radius: 24px;
+            border: 1px solid #e8f0f5;
+        }
+
+        .org-level {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 4px 0;
+        }
+
+        .org-item {
+            background: #f6fbfe;
+            padding: 14px 28px;
+            border-radius: 14px;
+            border: 2px solid #dce8ef;
+            text-align: center;
+            min-width: 160px;
+            font-weight: 600;
+            color: #0b4f6c;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .org-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border-color: #118ab2;
+        }
+
+        .org-item.destaque {
+            background: linear-gradient(135deg, #0b4f6c, #118ab2);
+            color: #fff;
+            border-color: #0b4f6c;
+            font-size: 1.1rem;
+            padding: 18px 40px;
+        }
+
+        .org-item.destaque:hover {
+            box-shadow: 0 8px 32px rgba(17, 138, 178, 0.3);
+        }
+
+        .org-item .icon {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1.2rem;
+        }
+
+        .org-linha {
+            width: 2px;
+            height: 30px;
+            background: #dce8ef;
+            margin: 0 auto;
+        }
+
+        .org-linha-horizontal {
+            width: 100%;
+            max-width: 600px;
+            height: 2px;
+            background: #dce8ef;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .org-linha-horizontal::before,
+        .org-linha-horizontal::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background: #dce8ef;
+            top: -15px;
+        }
+
+        .org-linha-horizontal::before { left: 0; }
+        .org-linha-horizontal::after { right: 0; }
+
+        .org-legenda {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 20px;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e8f0f5;
+            width: 100%;
+        }
+
+        .org-legenda-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #3d6b7e;
+        }
+
+        .org-legenda-item .cor {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .org-legenda-item .cor.nivel1 { background: #0b4f6c; }
+        .org-legenda-item .cor.nivel2 { background: #118ab2; }
+        .org-legenda-item .cor.nivel3 { background: #2c7da0; }
+        .org-legenda-item .cor.nivel4 { background: #e8f0f5; border: 1px solid #dce8ef; }
+        .org-legenda-item .cor.nivel5 { background: #fafdff; border: 1px solid #dce8ef; }
+
+        @media (max-width: 768px) {
+            .org-item {
+                min-width: 120px;
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+            .org-item.destaque {
+                padding: 14px 24px;
+                font-size: 0.95rem;
+            }
+            .org-linha {
+                height: 20px;
+            }
+            .org-legenda {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .org-item {
+                min-width: 100px;
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+            .org-item.destaque {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP BAR - Emergência, Telefone e Redes Sociais
+    ============================================================ -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <a href="tel:117"><i class="fas fa-ambulance"></i> Emergência: 117</a>
+                <a href="tel:1417"><i class="fas fa-phone-alt"></i> 1417 (Linha Verde)</a>
+                <a href="mailto:sscm@gov.mz"><i class="fas fa-envelope"></i> sscm@gov.mz</a>
+                <span><i class="fas fa-clock"></i> 24h</span>
+            </div>
+            <div class="top-right">
+                <span class="emergencia"><i class="fas fa-circle"></i> Atendimento 24h</span>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BREAKING NEWS - Barra de Avisos
+    ============================================================ -->
+    <div class="breaking-news">
+        <div class="container">
+            <span class="label"><i class="fas fa-bullhorn"></i> AVISOS</span>
+            <div class="ticker">
+                <div class="ticker-content">
+                    <span>📢 Campanha de Vacinação contra a Poliomielite inicia segunda-feira.</span>
+                    <span>📢 Concurso Público para Técnicos de Saúde - Inscrições abertas.</span>
+                    <span>📢 Horário especial no feriado - Consulte as unidades.</span>
+                    <span>📢 Novas unidades em funcionamento nos distritos de KaMubukwana e KaTembe.</span>
+                    <span>📢 Campanha de Doação de Sangue - Participe!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER COM MENU
+    ============================================================ -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo-link">
+                    <img src="../assets/images/logo.png" alt="SSCM - Logotipo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Serviço de Saúde da Cidade de Maputo</h1>
+                        <span>O nosso maior valor é a vida</span>
+                    </div>
+                </a>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="../index.html">Início</a></li>
+                    <li class="has-dropdown">
+                        <a href="historial.html">Sobre Nós</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="historial.html"><i class="fas fa-history"></i> Historial</a></li>
+                            <li><a href="missao-visao-valores.html"><i class="fas fa-bullseye"></i> Missão, Visão e Valores</a></li>
+                            <li><a href="contactos.html"><i class="fas fa-address-card"></i> Contactos</a></li>
+                            <li><a href="conselho-administracao.html"><i class="fas fa-users-cog"></i> Conselho de Administração</a></li>
+                            <li><a href="organograma.html" class="active"><i class="fas fa-sitemap"></i> Organograma</a></li>
+                            <li><a href="memorial.html"><i class="fas fa-trophy"></i> Memorial</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../servicos.html">Serviços</a></li>
+                    <li><a href="../unidades.html">Unidades</a></li>
+                    <li><a href="../mural.html">Mural</a></li>
+                    <li><a href="../agendamento.html">Agendamento</a></li>
+                    <li><a href="../contactos.html">Contactos</a></li>
+                    <li>
+                        <form class="search-form" action="#" method="get">
+                            <input type="text" placeholder="Pesquisar..." aria-label="Pesquisar">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    CONTEÚDO PRINCIPAL - ORGANOGRAMA
+    ============================================================ -->
+    <main>
+        <section class="section section-white">
+            <div class="container">
+                <!-- TÍTULO DA SEÇÃO -->
+                <div class="text-center">
+                    <span class="section-tag"><i class="fas fa-sitemap"></i> Estrutura</span>
+                    <h2 class="section-title centered">Organograma</h2>
+                    <p class="subtitle">Estrutura organizacional dos Serviços de Saúde da Cidade de Maputo.</p>
+                </div>
+
+                <!-- ORGANOGRAMA -->
+                <div class="org-container">
+                    <!-- Nível 1 - Conselho de Administração -->
+                    <div class="org-level">
+                        <div class="org-item destaque">
+                            <span class="icon"><i class="fas fa-users-cog"></i></span>
+                            Conselho de Administração
+                        </div>
+                    </div>
+                    <div class="org-linha"></div>
+
+                    <!-- Nível 2 - Gabinete de Presidência -->
+                    <div class="org-level">
+                        <div class="org-item" style="background: #f0f8fc; border-color: #118ab2;">
+                            <span class="icon"><i class="fas fa-user-tie"></i></span>
+                            Gabinete de Presidência
+                        </div>
+                    </div>
+                    <div class="org-linha"></div>
+
+                    <!-- Nível 3 - Direcções -->
+                    <div class="org-level">
+                        <div class="org-item">
+                            <span class="icon"><i class="fas fa-stethoscope"></i></span>
+                            <strong>Direcção de Serviços Clínicos</strong>
+                        </div>
+                        <div class="org-item">
+                            <span class="icon"><i class="fas fa-coins"></i></span>
+                            <strong>Direcção de Administração e Finanças</strong>
+                        </div>
+                        <div class="org-item">
+                            <span class="icon"><i class="fas fa-users"></i></span>
+                            <strong>Direcção de Recursos Humanos</strong>
+                        </div>
+                        <div class="org-item">
+                            <span class="icon"><i class="fas fa-chart-line"></i></span>
+                            <strong>Direcção de Planeamento</strong>
+                        </div>
+                    </div>
+                    <div class="org-linha"></div>
+
+                    <!-- Nível 4 - Unidades Operacionais -->
+                    <div class="org-level">
+                        <div class="org-item" style="background: #e8f0f5;">
+                            <span class="icon"><i class="fas fa-hospital"></i></span>
+                            Hospitais
+                        </div>
+                        <div class="org-item" style="background: #e8f0f5;">
+                            <span class="icon"><i class="fas fa-clinic-medical"></i></span>
+                            Centros de Saúde
+                        </div>
+                        <div class="org-item" style="background: #e8f0f5;">
+                            <span class="icon"><i class="fas fa-prescription-bottle"></i></span>
+                            Farmácias
+                        </div>
+                        <div class="org-item" style="background: #e8f0f5;">
+                            <span class="icon"><i class="fas fa-flask"></i></span>
+                            Laboratórios
+                        </div>
+                    </div>
+                    <div class="org-linha"></div>
+
+                    <!-- Nível 5 - Serviços de Apoio -->
+                    <div class="org-level">
+                        <div class="org-item" style="background: #fafdff;">
+                            <span class="icon"><i class="fas fa-truck-medical"></i></span>
+                            Unidades Móveis
+                        </div>
+                        <div class="org-item" style="background: #fafdff;">
+                            <span class="icon"><i class="fas fa-home"></i></span>
+                            Postos de Saúde
+                        </div>
+                        <div class="org-item" style="background: #fafdff;">
+                            <span class="icon"><i class="fas fa-hand-holding-heart"></i></span>
+                            Programas Comunitários
+                        </div>
+                        <div class="org-item" style="background: #fafdff;">
+                            <span class="icon"><i class="fas fa-brain"></i></span>
+                            Apoio Psicológico
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEGENDA -->
+                <div class="org-legenda">
+                    <div class="org-legenda-item">
+                        <span class="cor nivel1"></span>
+                        <span>Nível Estratégico</span>
+                    </div>
+                    <div class="org-legenda-item">
+                        <span class="cor nivel2"></span>
+                        <span>Nível de Coordenação</span>
+                    </div>
+                    <div class="org-legenda-item">
+                        <span class="cor nivel3"></span>
+                        <span>Direcções</span>
+                    </div>
+                    <div class="org-legenda-item">
+                        <span class="cor nivel4"></span>
+                        <span>Unidades Operacionais</span>
+                    </div>
+                    <div class="org-legenda-item">
+                        <span class="cor nivel5"></span>
+                        <span>Serviços de Apoio</span>
+                    </div>
+                </div>
+
+                <!-- NOTA INFORMATIVA -->
+                <div style="margin-top: 32px; background: #f6fbfe; padding: 20px 24px; border-radius: 16px; border-left: 4px solid #118ab2;">
+                    <p style="color: #3d6b7e; font-size: 0.9rem; margin: 0;">
+                        <i class="fas fa-info-circle" style="color: #118ab2;"></i>
+                        <strong>Nota:</strong> A estrutura organizacional está em constante evolução para melhor servir a população de Maputo. Esta representação reflete a organização atual dos SSCM.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Coluna 1: Logo e descrição -->
+                <div>
+                    <div class="footer-logo">
+                        <img src="../assets/images/logo.png" alt="SSCM" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            Serviço da Saúde da Cidade de Maputo
+                            <small>O nosso maior valor é a vida</small>
+                        </div>
+                    </div>
+                    <p style="color: #b0d0dd; max-width: 300px;">Rede municipal de saúde comprometida com a excelência, humanização e acesso universal.</p>
+                    <div style="margin-top: 16px; display: flex; gap: 12px;">
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Links rápidos -->
+                <div>
+                    <h4>Links rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Início</a></li>
+                        <li><a href="historial.html">Sobre Nós</a></li>
+                        <li><a href="../servicos.html">Serviços</a></li>
+                        <li><a href="../unidades.html">Unidades</a></li>
+                        <li><a href="../mural.html">Mural</a></li>
+                        <li><a href="../agendamento.html">Agendamento</a></li>
+                        <li><a href="../contactos.html">Contactos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contactos -->
+                <div>
+                    <h4>Contactos</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="width:20px;"></i> 1417 (Linha Verde)</li>
+                        <li><i class="fas fa-whatsapp" style="width:20px;"></i> 84 123 4567</li>
+                        <li><i class="fas fa-envelope" style="width:20px;"></i> sscm@gov.mz</li>
+                        <li><i class="fas fa-map-marker-alt" style="width:20px;"></i> Av. Maquiguana 1235</li>
+                    </ul>
+                    <div style="margin-top: 12px;">
+                        <span style="background: #e74c3c; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; display: inline-block;">
+                            <i class="fas fa-ambulance"></i> Emergência: 117
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 SSCM - Serviços de Saúde da Cidade de Maputo. Todos os direitos reservados.</p>
+                <p style="margin-top: 4px; font-size: 0.8rem;">Emergência: 117 (Ambulância) | Polícia: 119 | Bombeiros: 198</p>
+                <p style="margin-top: 4px; font-size: 0.7rem; color: #6a9aaa;">
+                    <i class="fas fa-clock"></i> Portal atualizado: 01/07/2026 16:32
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    CHAT FLUTUANTE (WhatsApp)
+    ============================================================ -->
+    <div class="chat-float">
+        <a href="https://wa.me/258841234567" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>Fale connosco</span>
+        </a>
+    </div>
+
+    <!-- ============================================================
+    ACESSIBILIDADE FLUTUANTE
+    ============================================================ -->
+    <div class="accessibility-float">
+        <a href="#" title="Aumentar fonte" onclick="document.body.style.fontSize='110%'; return false;">A+</a>
+        <a href="#" title="Diminuir fonte" onclick="document.body.style.fontSize='90%'; return false;">A-</a>
+        <a href="#" title="Contraste" onclick="document.body.style.filter='invert(1)'; return false;"><i class="fas fa-adjust"></i></a>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

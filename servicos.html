@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços | SSCM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+    TOP BAR - Emergência, Telefone e Redes Sociais
+    ============================================================ -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <a href="tel:117"><i class="fas fa-ambulance"></i> Emergência: 117</a>
+                <a href="tel:1417"><i class="fas fa-phone-alt"></i> 1417 (Linha Verde)</a>
+                <a href="mailto:sscm@gov.mz"><i class="fas fa-envelope"></i> sscm@gov.mz</a>
+                <span><i class="fas fa-clock"></i> 24h</span>
+            </div>
+            <div class="top-right">
+                <span class="emergencia"><i class="fas fa-circle"></i> Atendimento 24h</span>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BREAKING NEWS - Barra de Avisos
+    ============================================================ -->
+    <div class="breaking-news">
+        <div class="container">
+            <span class="label"><i class="fas fa-bullhorn"></i> AVISOS</span>
+            <div class="ticker">
+                <div class="ticker-content">
+                    <span>📢 Campanha de Vacinação contra a Poliomielite inicia segunda-feira.</span>
+                    <span>📢 Concurso Público para Técnicos de Saúde - Inscrições abertas.</span>
+                    <span>📢 Horário especial no feriado - Consulte as unidades.</span>
+                    <span>📢 Novas unidades em funcionamento nos distritos de KaMubukwana e KaTembe.</span>
+                    <span>📢 Campanha de Doação de Sangue - Participe!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER COM MENU
+    ============================================================ -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/images/logo.png" alt="SSCM - Logotipo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Serviço de Saúde da Cidade de Maputo</h1>
+                        <span>O nosso maior valor é a vida</span>
+                    </div>
+                </a>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li class="has-dropdown">
+                        <a href="sobre/historial.html">Sobre Nós</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="sobre/historial.html"><i class="fas fa-history"></i> Historial</a></li>
+                            <li><a href="sobre/missao-visao-valores.html"><i class="fas fa-bullseye"></i> Missão, Visão e Valores</a></li>
+                            <li><a href="sobre/contactos.html"><i class="fas fa-address-card"></i> Contactos</a></li>
+                            <li><a href="sobre/conselho-administracao.html"><i class="fas fa-users-cog"></i> Conselho de Administração</a></li>
+                            <li><a href="sobre/organograma.html"><i class="fas fa-sitemap"></i> Organograma</a></li>
+                            <li><a href="sobre/memorial.html"><i class="fas fa-trophy"></i> Memorial</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="servicos.html" class="active">Serviços</a></li>
+                    <li><a href="unidades.html">Unidades</a></li>
+                    <li><a href="mural.html">Mural</a></li>
+                   
+                    <li>
+                        <form class="search-form" action="#" method="get">
+                            <input type="text" placeholder="Pesquisar..." aria-label="Pesquisar">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    CONTEÚDO PRINCIPAL - SERVIÇOS
+    ============================================================ -->
+    <main>
+        <section class="section section-white">
+            <div class="container">
+                <!-- TÍTULO DA SEÇÃO -->
+                <div class="text-center">
+                    <span class="section-tag">O que oferecemos</span>
+                    <h2 class="section-title centered">Serviços de Saúde</h2>
+                    <p class="subtitle">Atendimento completo para toda a família, com qualidade e humanização.</p>
+                </div>
+
+                <!-- GRID DE SERVIÇOS -->
+                <div class="services-grid" style="margin-top: 48px;">
+                    <!-- Serviço 1: Consultas externas -->
+                    <div class="service-card">
+                        <span class="icon"><i class="fas fa-user-md"></i></span>
+                        <h3>Consultas externas</h3>
+                        <p>Pediatria, cardiologia, ginecologia, oftalmologia, ortopedia e mais especialidades.</p>
+                        <p style="margin-top: 12px; font-size: 0.85rem; color: #118ab2;"><i class="far fa-clock"></i> Seg-Sex 7h-18h</p>
+                    </div>
+
+                    <!-- Serviço 2: Urgência 24h -->
+                    <div class="service-card">
+                        <span class="icon"><i class="fas fa-ambulance"></i></span>
+                        <h3>Urgência 24h</h3>
+                        <p>Atendimento imediato com médicos especializados em emergências clínicas e cirúrgicas.</p>
+                        <p style="margin-top: 12px; font-size: 0.85rem; color: #118ab2;"><i class="fas fa-clock"></i> 24 horas, todos os dias</p>
+                    </div>
+
+                    <!-- Serviço 3: Exames e análises -->
+                    <div class="service-card">
+                        <span class="icon"><i class="fas fa-microscope"></i></span>
+                        <h3>Exames e análises</h3>
+                        <p>Laboratório clínico, Raio-X, ecografia, endoscopia, ressonância e rastreios.</p>
+                        <p style="margin-top: 12px; font-size: 0.85rem; color: #118ab2;"><i class="far fa-clock"></i> Seg-Sex 7h-17h</p>
+                    </div>
+
+                    <!-- Serviço 4: Farmácia -->
+                    <div class="service-card">
+                        <span class="icon"><i class="fas fa-capsules"></i></span>
+                        <h3>Farmácia</h3>
+                        <p>Dispensa de medicamentos genéricos, programa Farmácia Popular e distribuição gratuita de essenciais.</p>
+                        <p style="margin-top: 12px; font-size: 0.85rem; color: #118ab2;"><i class="far fa-clock"></i> Seg-Sex 7h-19h</p>
+                    </div>
+
+                    <!-- Serviço 5: Saúde Mental -->
+                    <div class="service-card">
+                        <span class="icon"><i class="fas fa-brain"></i></span>
+                        <h3>Saúde Mental</h3>
+                        <p>Atendimento psicológico e psiquiátrico, com linha de apoio confidencial e gratuita.</p>
+                        <p style="margin-top: 12px; font-size: 0.85rem; color: #118ab2;"><i class="fas fa-phone"></i> 800 111 222</p>
+                    </div>
+
+                    <!-- Serviço 6: Materno-Infantil -->
+                    <div class="service-card">
+                        <span class="icon"><i class="fas fa-baby"></i></span>
+                        <h3>Materno-Infantil</h3>
+                        <p>Pré-natal, acompanhamento do parto, puericultura e vacinação infantil.</p>
+                        <p style="margin-top: 12px; font-size: 0.85rem; color: #118ab2;"><i class="far fa-clock"></i> Seg-Sex 7h-16h</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: Precisa de ajuda? -->
+        <section class="section section-gray">
+            <div class="container text-center">
+                <h2 class="section-title centered">Precisa de ajuda?</h2>
+                <p style="max-width: 600px; margin: 1rem auto 2rem; color: #3d6b7e;">
+                    Entre em contacto connosco para mais informações sobre os serviços disponíveis.
+                </p>
+                <a href="contactos.html" class="btn">Contactar <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Coluna 1: Logo e descrição -->
+                <div>
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="SSCM" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            Serviço da Saúde da Cidade de Maputo
+                            <small>O nosso maior valor é a vida</small>
+                        </div>
+                    </div>
+                    <p style="color: #b0d0dd; max-width: 300px;">Rede municipal de saúde comprometida com a excelência, humanização e acesso universal.</p>
+                    <div style="margin-top: 16px; display: flex; gap: 12px;">
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: #b0d0dd; transition: 0.2s;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Links rápidos -->
+                <div>
+                    <h4>Links rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre/historial.html">Sobre Nós</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="unidades.html">Unidades</a></li>
+                        <li><a href="mural.html">Mural</a></li>
+                        <li><a href="agendamento.html">Agendamento</a></li>
+                        <li><a href="contactos.html">Contactos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contactos -->
+                <div>
+                    <h4>Contactos</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="width:20px;"></i> 1417 (Linha Verde)</li>
+                        <li><i class="fas fa-whatsapp" style="width:20px;"></i> 84 123 4567</li>
+                        <li><i class="fas fa-envelope" style="width:20px;"></i> sscm@gov.mz</li>
+                        <li><i class="fas fa-map-marker-alt" style="width:20px;"></i> Av. Maquiguana 1235</li>
+                    </ul>
+                    <div style="margin-top: 12px;">
+                        <span style="background: #e74c3c; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; display: inline-block;">
+                            <i class="fas fa-ambulance"></i> Emergência: 117
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 SSCM - Serviços de Saúde da Cidade de Maputo. Todos os direitos reservados.</p>
+                <p style="margin-top: 4px; font-size: 0.8rem;">Emergência: 117 (Ambulância) | Polícia: 119 | Bombeiros: 198</p>
+                <p style="margin-top: 4px; font-size: 0.7rem; color: #6a9aaa;">
+                    <i class="fas fa-clock"></i> Portal atualizado: 01/07/2026 16:32
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    CHAT FLUTUANTE (WhatsApp)
+    ============================================================ -->
+    <div class="chat-float">
+        <a href="https://wa.me/258841234567" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>Fale connosco</span>
+        </a>
+    </div>
+
+    <!-- ============================================================
+    ACESSIBILIDADE FLUTUANTE
+    ============================================================ -->
+    <div class="accessibility-float">
+        <a href="#" title="Aumentar fonte" onclick="document.body.style.fontSize='110%'; return false;">A+</a>
+        <a href="#" title="Diminuir fonte" onclick="document.body.style.fontSize='90%'; return false;">A-</a>
+        <a href="#" title="Contraste" onclick="document.body.style.filter='invert(1)'; return false;"><i class="fas fa-adjust"></i></a>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="js/main.js"></script>
+</body>
+</html>
